@@ -1,0 +1,32 @@
+[
+  {
+    "id": "faq_greeting",
+    "keywords": ["hola", "buenos dias", "buenas tardes", "buenas noches", "hey", "saludos"],
+    "question": "Saludo inicial",
+    "answer": "¡Hola! Soy **JEVGestor**, un AI Gateway automático impulsado por **Jev (System One)**. Dependiendo de lo que preguntes, te enruto automáticamente al **Chatbot FAQ ($0)**, a uno de **3 modelos en Azure AI Foundry** o a **2 agentes especializados** (Base de Datos Azure SQL o Herramientas Externas). ¡Prueba cualquiera de los botones rápidos o escríbeme lo que necesites!"
+  },
+  {
+    "id": "faq_hours",
+    "keywords": ["horario", "horarios", "atencion", "soporte", "cuando atienden", "abierto"],
+    "question": "¿Cuál es el horario de soporte?",
+    "answer": "Nuestro horario de soporte técnico es de **lunes a viernes de 8:00 a 19:00 (GMT-5)** y sábados de **9:00 a 13:00**. Para incidencias críticas 24/7, escribe a `soporte@jevgestor.demo`."
+  },
+  {
+    "id": "faq_about",
+    "keywords": ["que haces", "quien eres", "como funciona", "ayuda", "que puedes hacer", "jevgestor"],
+    "question": "¿Qué es JEVGestor y cómo funciona?",
+    "answer": "**JEVGestor** usa **Jev (System One)** para clasificar cada mensaje en milisegundos sin generar texto innecesario, enviándolo al destino óptimo:\n- **FAQ Bot ($0)**: respuestas inmediatas sin LLM.\n- **3 Modelos Foundry**: Rápido (`gpt-4.1-nano`), Balanceado (`gpt-4.1-mini`) y Razonamiento (`o4-mini`).\n- **Agente SQL**: consulta datos reales de clientes, productos y ventas en **Azure SQL Serverless**.\n- **Agente Externo**: consulta clima, divisas en vivo, Wikipedia y cálculos financieros."
+  },
+  {
+    "id": "faq_returns",
+    "keywords": ["devolucion", "devoluciones", "reembolso", "garantia", "cambio"],
+    "question": "Política de devoluciones y garantía",
+    "answer": "Todos los productos cuentan con **30 días de devolución sin costo** y **12 meses de garantía directa**. Solo necesitas tu número de pedido para iniciar el trámite."
+  },
+  {
+    "id": "faq_contact",
+    "keywords": ["contacto", "telefono", "correo", "email", "ubicacion", "oficina"],
+    "question": "Información de contacto",
+    "answer": "Puedes contactarnos en:\n- **Correo**: `hola@jevgestor.demo`\n- **Teléfono**: `+1 (800) 555-0199`\n- **Portal**: `https://yellow-tree-081ca0b0f.3.azurestaticapps.net`"
+  }
+]
