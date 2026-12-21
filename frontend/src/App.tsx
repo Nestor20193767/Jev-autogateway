@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Sparkles, TrendingDown } from "lucide-react";
+import { BookOpen, Sparkles, TrendingDown } from "lucide-react";
 import { ChatPanel } from "./components/ChatPanel";
 import { DecisionInspector } from "./components/DecisionInspector";
 import { FlowCanvas } from "./components/FlowCanvas";
+import { GuideSidebar } from "./components/GuideSidebar";
 import { useGatewayStream } from "./hooks/useGatewayStream";
 
 export default function App() {
   const { turns, selectedTurn, selectedTurnId, setSelectedTurnId, isStreaming, sendMessage } =
     useGatewayStream();
   const [forceMockJev, setForceMockJev] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const totalCost = turns.reduce((acc, t) => acc + (t.decision?.estimated_cost_usd ?? 0), 0);
   const totalSaved = turns.reduce((acc, t) => acc + (t.decision?.cost_saved_usd ?? 0), 0);
@@ -29,8 +31,16 @@ export default function App() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
-          <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setGuideOpen(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 px-3 py-1.5 text-xs font-medium text-cyan-300 transition cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            Guía de Consultas
+          </button>
+          <label className="hidden md:flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={forceMockJev}
@@ -69,6 +79,12 @@ export default function App() {
           />
         </section>
       </main>
+
+      <GuideSidebar
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        onTryPrompt={(msg) => sendMessage(msg, forceMockJev)}
+      />
     </div>
   );
 }
